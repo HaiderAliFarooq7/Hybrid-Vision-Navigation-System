@@ -63,56 +63,85 @@ Lane Center and Obstacle Analysis
 Decision-Making Module
      ↓
 Visual Output + Audio Guidance
-Input Sources
+```
+
+---
+
+## Input Sources
 
 The system supports three types of input sources:
 
-1. Webcam Input
+### 1. Webcam Input
+
+```python
 run_system(0)
-2. Video File Input
+```
+
+### 2. Video File Input
+
+```python
 run_system(r"videos\your_video.mp4")
-3. Network Stream Input
+```
+
+### 3. Network Stream Input
+
+```python
 run_system("http://your_ip_address/stream")
-Navigation Commands
+```
+
+---
+
+## Navigation Commands
 
 The system can generate the following commands:
 
-Condition	Command
-Path is clear	forward
-Lane is shifting left	left
-Lane is shifting right	right
-Object is moderately close	slow
-Object is directly close	stop
-Obstacle on left	avoid right
-Obstacle on right	avoid left
-Lane Detection Method
+| Condition | Command |
+|---|---|
+| Path is clear | forward |
+| Lane is shifting left | left |
+| Lane is shifting right | right |
+| Object is moderately close | slow |
+| Object is directly close | stop |
+| Obstacle on left | avoid right |
+| Obstacle on right | avoid left |
+
+---
+
+## Lane Detection Method
 
 Lane detection is performed using classical image processing techniques:
 
-Grayscale conversion
-Gaussian blur
-Canny edge detection
-HSV color masking for white and yellow lanes
-Region of Interest selection
-Hough Line Transform
-Lane center calculation
-Lane center smoothing
-Obstacle Detection Method
+1. Grayscale conversion
+2. Gaussian blur
+3. Canny edge detection
+4. HSV color masking for white and yellow lanes
+5. Region of Interest selection
+6. Hough Line Transform
+7. Lane center calculation
+8. Lane center smoothing
 
-Obstacle detection is performed using YOLOv8 Nano.
+---
+
+## Obstacle Detection Method
+
+Obstacle detection is performed using **YOLOv8 Nano**.
 
 The system focuses on road-relevant classes such as:
 
-person
-car
-truck
-bus
-motorcycle
-bicycle
+- person
+- car
+- truck
+- bus
+- motorcycle
+- bicycle
 
 Detected objects are analyzed based on their bounding box position and size. Larger bounding boxes are treated as closer obstacles.
 
-Project Structure
+---
+
+## Project Structure
+
+```text
 Project/
 ├── audio/
 │   ├── avoid_left.wav
@@ -130,40 +159,60 @@ Project/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-Installation
+```
+
+---
+
+## Installation
 
 Clone the repository:
 
+```bash
 git clone https://github.com/HaiderAliFarooq7/Hybrid-Vision-Navigation-System.git
+```
 
 Move into the project folder:
 
+```bash
 cd Hybrid-Vision-Navigation-System
+```
 
 Install the required libraries:
 
+```bash
 pip install -r requirements.txt
-How to Run
+```
+
+---
+
+## How to Run
 
 Run the main Python file:
 
+```bash
 python main.py
+```
 
-Make sure your audio files are inside the audio folder.
+Make sure your audio files are inside the `audio` folder.
 
-Output
+---
+
+## Output
 
 The system displays:
 
-Final output frame
-Detected lane lines
-YOLO bounding boxes
-Lane center marker
-Vehicle center marker
-Obstacle state
-Navigation command
-Debug windows for grayscale, edges, color mask, and lane ROI
-Assistive Smart Glasses Extension
+- Final output frame
+- Detected lane lines
+- YOLO bounding boxes
+- Lane center marker
+- Vehicle center marker
+- Obstacle state
+- Navigation command
+- Debug windows for grayscale, edges, color mask, and lane ROI
+
+---
+
+## Assistive Smart Glasses Extension
 
 This project can also be extended into a wearable assistive system for visually impaired users.
 
@@ -171,24 +220,46 @@ A camera mounted on smart glasses, such as an ESP32-CAM, can stream video to a c
 
 Example use cases:
 
-Obstacle warning
-Directional guidance
-Path following
-Smart glasses navigation support
-Limitations
-Lane detection may be affected by poor lighting
-Shadows and road texture can create false edges
-YOLO accuracy depends on camera quality and lighting
-Distance estimation is approximate because it uses bounding box size
-The system does not control an actual vehicle
-CPU-only detection may be slower than GPU-based detection
-Future Improvements
-Add depth estimation for better distance measurement
-Add OCR for road signs and text
-Deploy on Raspberry Pi or NVIDIA Jetson Nano
-Improve night-time performance
-Add GPS support
-Build Android app integration
-Design a compact wearable hardware version
-Authors
-Haider Ali
+- Obstacle warning
+- Directional guidance
+- Path following
+- Smart glasses navigation support
+
+---
+
+## Limitations
+
+- Lane detection may be affected by poor lighting
+- Shadows and road texture can create false edges
+- YOLO accuracy depends on camera quality and lighting
+- Distance estimation is approximate because it uses bounding box size
+- The system does not control an actual vehicle
+- CPU-only detection may be slower than GPU-based detection
+
+---
+
+## Future Improvements
+
+- Add depth estimation for better distance measurement
+- Add OCR for road signs and text
+- Deploy on Raspberry Pi or NVIDIA Jetson Nano
+- Improve night-time performance
+- Add GPS support
+- Build Android app integration
+- Design a compact wearable hardware version
+
+---
+
+## Authors
+
+- Haider Ali
+- M Ahmad
+- Meerab Mudassir
+
+---
+
+## Course Information
+
+**Course:** Digital Image Processing  
+**Department:** Computer & Software Engineering  
+**Institute:** College of E&ME, NUST
