@@ -1,18 +1,39 @@
 # Hybrid Vision-Based Navigation and Obstacle Avoidance System
 
-This project is a real-time hybrid navigation system using OpenCV and YOLOv8.
+A real-time computer vision project that combines **classical image processing** and **deep learning** for lane detection, obstacle detection, and navigation decision-making.
 
-It detects road lanes using classical image processing and detects obstacles using YOLOv8. Based on lane position and obstacle location, it gives movement decisions such as forward, left, right, slow, stop, avoid left, and avoid right.
+The system uses **OpenCV** for lane detection and **YOLOv8** for obstacle detection. It processes video input frame by frame and generates movement commands such as **forward**, **left**, **right**, **slow**, **stop**, **avoid left**, and **avoid right**.
 
-## Features
+---
 
-- Lane detection using OpenCV
+## Project Overview
+
+This project was developed as a Digital Image Processing project. The main idea is to build a hybrid vision-based navigation system that can detect road lanes, identify obstacles, and make simple movement decisions in real time.
+
+Instead of depending on only one technique, this project combines:
+
+- Classical image processing for lane detection
+- YOLOv8 deep learning model for obstacle detection
+- Rule-based decision logic for navigation commands
+- Audio feedback for assistive guidance
+
+The system can be tested using a webcam, a saved video file, or a network camera stream.
+
+---
+
+## Key Features
+
+- Real-time lane detection using OpenCV
 - Obstacle detection using YOLOv8
-- Webcam input
-- Video file input
-- Network stream input
-- Audio guidance
-- Real-time display
+- Supports webcam input
+- Supports video file input
+- Supports network stream input, such as ESP32-CAM or IP camera
+- Audio guidance for movement commands
+- Decision-making based on lane center and obstacle position
+- Visual output with lane lines, bounding boxes, and navigation text
+- Extendable for smart glasses and assistive navigation systems
+
+---
 
 ## Technologies Used
 
@@ -21,38 +42,153 @@ It detects road lanes using classical image processing and detects obstacles usi
 - NumPy
 - PyTorch
 - Ultralytics YOLOv8
+- Winsound
+- Threading
 
-## How to Run
+---
 
-Install required libraries:
+## System Workflow
 
-```bash
+```text
+Video Input
+     ↓
+Frame Capture
+     ↓
+Lane Detection using OpenCV
+     ↓
+Obstacle Detection using YOLOv8
+     ↓
+Lane Center and Obstacle Analysis
+     ↓
+Decision-Making Module
+     ↓
+Visual Output + Audio Guidance
+Input Sources
+
+The system supports three types of input sources:
+
+1. Webcam Input
+run_system(0)
+2. Video File Input
+run_system(r"videos\your_video.mp4")
+3. Network Stream Input
+run_system("http://your_ip_address/stream")
+Navigation Commands
+
+The system can generate the following commands:
+
+Condition	Command
+Path is clear	forward
+Lane is shifting left	left
+Lane is shifting right	right
+Object is moderately close	slow
+Object is directly close	stop
+Obstacle on left	avoid right
+Obstacle on right	avoid left
+Lane Detection Method
+
+Lane detection is performed using classical image processing techniques:
+
+Grayscale conversion
+Gaussian blur
+Canny edge detection
+HSV color masking for white and yellow lanes
+Region of Interest selection
+Hough Line Transform
+Lane center calculation
+Lane center smoothing
+Obstacle Detection Method
+
+Obstacle detection is performed using YOLOv8 Nano.
+
+The system focuses on road-relevant classes such as:
+
+person
+car
+truck
+bus
+motorcycle
+bicycle
+
+Detected objects are analyzed based on their bounding box position and size. Larger bounding boxes are treated as closer obstacles.
+
+Project Structure
+Project/
+├── audio/
+│   ├── avoid_left.wav
+│   ├── avoid_right.wav
+│   ├── forward.wav
+│   ├── left.wav
+│   ├── right.wav
+│   ├── slow.wav
+│   └── stop.wav
+│
+├── main.py
+├── test.py
+├── audiofilecreated.py
+├── yolov8n.pt
+├── requirements.txt
+├── README.md
+└── .gitignore
+Installation
+
+Clone the repository:
+
+git clone https://github.com/HaiderAliFarooq7/Hybrid-Vision-Navigation-System.git
+
+Move into the project folder:
+
+cd Hybrid-Vision-Navigation-System
+
+Install the required libraries:
+
 pip install -r requirements.txt
+How to Run
 
-Run the project:
+Run the main Python file:
 
 python main.py
-Input Options
 
-Webcam:
+Make sure your audio files are inside the audio folder.
 
-run_system(0)
+Output
 
-Video file:
+The system displays:
 
-run_system(r"videos\your_video.mp4")
+Final output frame
+Detected lane lines
+YOLO bounding boxes
+Lane center marker
+Vehicle center marker
+Obstacle state
+Navigation command
+Debug windows for grayscale, edges, color mask, and lane ROI
+Assistive Smart Glasses Extension
 
-Network stream:
+This project can also be extended into a wearable assistive system for visually impaired users.
 
-run_system("http://your_ip_address/stream")
-Commands
+A camera mounted on smart glasses, such as an ESP32-CAM, can stream video to a computer or small processing device. The system can then process the video and provide audio guidance through earphones.
 
-The system can generate:
+Example use cases:
 
-forward
-left
-right
-slow
-stop
-avoid left
-avoid right
+Obstacle warning
+Directional guidance
+Path following
+Smart glasses navigation support
+Limitations
+Lane detection may be affected by poor lighting
+Shadows and road texture can create false edges
+YOLO accuracy depends on camera quality and lighting
+Distance estimation is approximate because it uses bounding box size
+The system does not control an actual vehicle
+CPU-only detection may be slower than GPU-based detection
+Future Improvements
+Add depth estimation for better distance measurement
+Add OCR for road signs and text
+Deploy on Raspberry Pi or NVIDIA Jetson Nano
+Improve night-time performance
+Add GPS support
+Build Android app integration
+Design a compact wearable hardware version
+Authors
+Haider Ali
